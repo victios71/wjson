@@ -1,0 +1,57 @@
+// wjson 1.0 · serdeline — JSON helpers on Sea builtins
+fn wjson_info() ptr { return "wjson 1.0 · serdeline"; }
+
+fn wjson_get(json: ptr, key: ptr) ptr {
+  return json_get(json, key);
+}
+
+fn wjson_str(text: ptr) ptr {
+  return json_str(text);
+}
+
+fn wjson_pair(key: ptr, val: ptr) ptr {
+  return concat(concat(concat(json_str(key), ":"), val), "");
+}
+
+fn wjson_pair_str(key: ptr, val: ptr) ptr {
+  return concat(concat(json_str(key), ":"), json_str(val));
+}
+
+fn wjson_pair_int(key: ptr, val: i64) ptr {
+  return concat(concat(json_str(key), ":"), to_str(val));
+}
+
+fn wjson_object1(k1: ptr, v1: ptr) ptr {
+  return concat(concat("{", wjson_pair_str(k1, v1)), "}");
+}
+
+fn wjson_object2(k1: ptr, v1: ptr, k2: ptr, v2: ptr) ptr {
+  return concat(concat(concat(concat("{", wjson_pair_str(k1, v1)), ","), wjson_pair_str(k2, v2)), "}");
+}
+
+fn wjson_object3(k1: ptr, v1: ptr, k2: ptr, v2: ptr, k3: ptr, v3: ptr) ptr {
+  var o: ptr = concat(concat("{", wjson_pair_str(k1, v1)), ",");
+  o = concat(concat(o, wjson_pair_str(k2, v2)), ",");
+  o = concat(concat(o, wjson_pair_str(k3, v3)), "}");
+  return o;
+}
+
+fn wjson_array2(a: ptr, b: ptr) ptr {
+  return concat(concat(concat(concat("[", json_str(a)), ","), json_str(b)), "]");
+}
+
+fn wjson_array_ints2(a: i64, b: i64) ptr {
+  return concat(concat(concat(concat("[", to_str(a)), ","), to_str(b)), "]");
+}
+
+// document in KV under prefix
+fn wjson_doc_set(doc: ptr, key: ptr, val: ptr) i64 {
+  kv_set(concat(concat("wj:", doc), concat(":", key)), val);
+  return 1;
+}
+fn wjson_doc_get(doc: ptr, key: ptr) ptr {
+  return kv_get(concat(concat("wj:", doc), concat(":", key)));
+}
+fn wjson_doc_del(doc: ptr, key: ptr) i64 {
+  return kv_del(concat(concat("wj:", doc), concat(":", key)));
+}
